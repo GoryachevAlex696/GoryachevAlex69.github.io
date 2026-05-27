@@ -1,0 +1,58 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    line-height: 1.6;
+    background-color: #f9f9f9;
+}
+
+h1 {
+    color: #003087;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: #0056b3;
+    margin-top: 40px;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: white;
+}
+
+th, td {
+    border: 1px solid #666;
+    padding: 12px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+th {
+    background-color: #003087;
+    color: white;
+}
+
+a {
+    color: #0066cc;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: #003087;
+}
+
+/* Стили для курсов */
+ol {
+    margin-left: 20px;
+}
+
+li {
+    margin-bottom: 8px;
+}
