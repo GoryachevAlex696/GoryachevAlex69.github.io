@@ -1,58 +1,135 @@
+/* ====================== ОБЩИЕ СТИЛИ ====================== */
 body {
-    font-family: Arial, sans-serif;
-    margin: 20px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
     line-height: 1.6;
-    background-color: #f9f9f9;
+    transition: background 0.4s, color 0.4s;
 }
 
+/* ====================== СВЕТЛАЯ ТЕМА ====================== */
+body.light {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 200%);
+    color: #333;
+}
+
+body.light .container {
+    background: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* ====================== ТЁМНАЯ ТЕМА ====================== */
+body.dark {
+    background: linear-gradient(135deg, #1e1e2f 0%, #2a2a40 100%);
+    color: #e0e0e0;
+}
+
+body.dark .container {
+    background: #25253a;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* ====================== КОНТЕЙНЕР ====================== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+/* ====================== ЗАГОЛОВКИ ====================== */
 h1 {
-    color: #003087;
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 35px;
+    font-size: 2.2em;
+    font-weight: 600;
 }
 
-h2 {
-    color: #0056b3;
-    margin-top: 40px;
-    border-bottom: 2px solid #ccc;
-    padding-bottom: 10px;
+body.light h1 { color: #003087; }
+body.dark h1  { color: #60a5fa; }
+
+h3 {
+    margin: 45px 0 20px 0;
+    padding-bottom: 12px;
+    border-bottom: 3px solid;
+    font-size: 1.65em;
 }
 
+body.light h3 { color: #0056b3; border-color: #0056b3; }
+body.dark h3  { color: #93c5fd; border-color: #3b82f6; }
+
+/* ====================== ТАБЛИЦА ====================== */
 table {
     width: 100%;
     border-collapse: collapse;
-    margin: 20px 0;
-    background: white;
+    margin: 25px 0;
+    border-radius: 10px;
+    overflow: hidden;
 }
 
 th, td {
-    border: 1px solid #666;
-    padding: 12px;
+    padding: 14px 10px;
     text-align: center;
     vertical-align: middle;
+    border-bottom: 1px solid;
 }
 
-th {
-    background-color: #003088;
-    color: white;
+body.light table { background: white; }
+body.dark table  { background: #1f1f2e; }
+
+body.light th { 
+    background: linear-gradient(135deg, #003087, #0056b3); 
+    color: white; 
+}
+body.dark th { 
+    background: linear-gradient(135deg, #1e40af, #3b82f6); 
+    color: white; 
 }
 
+tr:hover {
+    transition: background 0.3s ease;
+}
+
+body.light tr:hover { background-color: #f0f7ff; }
+body.dark tr:hover  { background-color: #2a2a44; }
+
+/* ====================== ССЫЛКИ ====================== */
 a {
-    color: #0066cc;
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 500;
+    transition: all 0.3s ease;
 }
+
+body.light a { color: #0066cc; }
+body.dark a  { color: #60a5fa; }
 
 a:hover {
     text-decoration: underline;
-    color: #003087;
+    transform: translateY(-1px);
 }
 
-/* Стили для курсов */
-ol {
-    margin-left: 20px;
+/* ====================== КНОПКА ПЕРЕКЛЮЧЕНИЯ ====================== */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 16px;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
 }
 
-li {
-    margin-bottom: 8px;
+.theme-toggle:hover {
+    background: #497ded;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    th, td { padding: 10px 6px; }
 }
