@@ -12,6 +12,7 @@
     <table>
         <thead>
             <tr>
+                <th>День</th>
                 <th>Время</th>
                 <th>ПОИТ-01</th>
                 <th>ПОИТ-02</th>
@@ -19,6 +20,7 @@
         </thead>
         <tbody>
             <tr>
+                <td rowspan="3"><strong>Понедельник</strong></td>
                 <td>9:00 – 11:00</td>
                 <td><a href="courses.html#databases">Базы данных<br>Иванов И.И.<br>412</a></td>
                 <td><a href="courses.html#graphics">Компьютерная графика<br>Петров П.П.<br>414</a></td>
@@ -33,7 +35,9 @@
                 <td><a href="courses.html#informatics">Информатика<br>Курочка С.П.<br>506</a></td>
                 <td><a href="courses.html#networks">Компьютерные сети<br>Сидоров С.С.<br>508</a></td>
             </tr>
+
             <tr>
+                <td rowspan="3"><strong>Вторник</strong></td>
                 <td>15:30 – 17:30</td>
                 <td><a href="courses.html#algorithms">Алгоритмизация<br>Дмитриев Д.Д.<br>202</a></td>
                 <td><a href="courses.html#design">Проектирование<br>Сергеенко С.С.<br>412</a></td>
@@ -50,5 +54,46 @@
             </tr>
         </tbody>
     </table>
+
+<button class="theme-toggle" id="themeToggle">🌙 Тёмная тема</button>
+
+<script>
+    const toggleBtn = document.getElementById('themeToggle');
+    const body = document.body;
+
+    // Функция применения темы
+    function applyTheme(theme) {
+        body.classList.remove('light', 'dark');
+        body.classList.add(theme);
+        
+        if (theme === 'dark') {
+            toggleBtn.textContent = '☀️ Светлая тема';
+        } else {
+            toggleBtn.textContent = '🌙 Тёмная тема';
+        }
+    }
+
+    // Загрузка сохранённой темы или установка по умолчанию
+    let currentTheme = localStorage.getItem('theme');
+
+    if (!currentTheme) {
+        // Устанавливаем светлую тему по умолчанию при первом посещении
+        currentTheme = 'light';
+        localStorage.setItem('theme', 'light');
+    }
+
+    applyTheme(currentTheme);
+
+    // Обработчик переключения
+    toggleBtn.addEventListener('click', () => {
+        if (body.classList.contains('dark')) {
+            applyTheme('light');
+            localStorage.setItem('theme', 'light');
+        } else {
+            applyTheme('dark');
+            localStorage.setItem('theme', 'dark');
+        }
+    });
+</script>
 </body>
 </html>
